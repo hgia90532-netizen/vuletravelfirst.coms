@@ -1,0 +1,342 @@
+
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: var(--font-sans); }
+  .hero {
+    background: linear-gradient(135deg, #0C447C 0%, #185FA5 60%, #378ADD 100%);
+    border-radius: var(--border-radius-lg);
+    padding: 3rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -40px; right: -40px;
+    width: 200px; height: 200px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.06);
+  }
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -60px; left: -30px;
+    width: 250px; height: 250px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.04);
+  }
+  .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.18);
+    color: #fff;
+    font-size: 12px;
+    padding: 4px 14px;
+    border-radius: 20px;
+    margin-bottom: 1rem;
+    letter-spacing: 0.5px;
+  }
+  .hero h1 {
+    color: #fff;
+    font-size: 28px;
+    font-weight: 500;
+    line-height: 1.3;
+    margin-bottom: 0.75rem;
+  }
+  .hero p {
+    color: rgba(255,255,255,0.82);
+    font-size: 15px;
+    line-height: 1.7;
+    margin-bottom: 1.75rem;
+    max-width: 480px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+  .cta-group { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+  .btn-primary {
+    background: #fff;
+    color: #0C447C;
+    border: none;
+    padding: 12px 28px;
+    border-radius: var(--border-radius-md);
+    font-size: 15px;
+    font-weight: 500;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 8px;
+    transition: opacity 0.15s;
+  }
+  .btn-primary:hover { opacity: 0.9; }
+  .btn-outline {
+    background: transparent;
+    color: #fff;
+    border: 1px solid rgba(255,255,255,0.5);
+    padding: 12px 24px;
+    border-radius: var(--border-radius-md);
+    font-size: 15px;
+    cursor: pointer;
+    display: flex; align-items: center; gap: 8px;
+    transition: background 0.15s;
+  }
+  .btn-outline:hover { background: rgba(255,255,255,0.1); }
+
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 12px;
+    margin: 1.5rem 0;
+  }
+  .stat-card {
+    background: var(--color-background-secondary);
+    border-radius: var(--border-radius-md);
+    padding: 1rem;
+    text-align: center;
+  }
+  .stat-num { font-size: 22px; font-weight: 500; color: #185FA5; }
+  .stat-label { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+
+  .section-title {
+    font-size: 20px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    margin-bottom: 0.5rem;
+  }
+  .section-sub {
+    font-size: 14px;
+    color: var(--color-text-secondary);
+    margin-bottom: 1.5rem;
+    line-height: 1.6;
+  }
+
+  .services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+    margin-bottom: 2rem;
+  }
+  .service-card {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    padding: 1.25rem 1rem;
+    text-align: center;
+  }
+  .service-icon {
+    width: 44px; height: 44px;
+    border-radius: var(--border-radius-md);
+    background: #E6F1FB;
+    display: flex; align-items: center; justify-content: center;
+    margin: 0 auto 0.75rem;
+    font-size: 22px;
+    color: #185FA5;
+  }
+  .service-name {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--color-text-primary);
+    margin-bottom: 4px;
+  }
+  .service-desc { font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; }
+
+  .destinations {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 12px;
+    margin-bottom: 2rem;
+  }
+  .dest-card {
+    background: var(--color-background-primary);
+    border: 0.5px solid var(--color-border-tertiary);
+    border-radius: var(--border-radius-lg);
+    overflow: hidden;
+  }
+  .dest-img {
+    height: 80px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 32px;
+  }
+  .dest-info { padding: 0.75rem 1rem; }
+  .dest-name { font-size: 14px; font-weight: 500; color: var(--color-text-primary); }
+  .dest-detail { font-size: 12px; color: var(--color-text-secondary); margin-top: 2px; }
+  .dest-price { font-size: 13px; color: #185FA5; font-weight: 500; margin-top: 6px; }
+
+  .why-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 12px;
+    margin-bottom: 2rem;
+  }
+  .why-item {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 1rem;
+    background: var(--color-background-secondary);
+    border-radius: var(--border-radius-md);
+  }
+  .why-icon { font-size: 20px; color: #185FA5; flex-shrink: 0; margin-top: 2px; }
+  .why-text h4 { font-size: 14px; font-weight: 500; color: var(--color-text-primary); margin-bottom: 2px; }
+  .why-text p { font-size: 12px; color: var(--color-text-secondary); line-height: 1.5; }
+
+  .contact-box {
+    background: #E6F1FB;
+    border-radius: var(--border-radius-lg);
+    padding: 2rem;
+    text-align: center;
+  }
+  .contact-box h3 { font-size: 18px; font-weight: 500; color: #042C53; margin-bottom: 0.5rem; }
+  .contact-box p { font-size: 14px; color: #185FA5; margin-bottom: 1.25rem; }
+  .contact-methods {
+    display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+    margin-bottom: 1.25rem;
+  }
+  .contact-item {
+    display: flex; align-items: center; gap: 6px;
+    font-size: 14px; font-weight: 500; color: #0C447C;
+  }
+  .divider { height: 1px; background: var(--color-border-tertiary); margin: 2rem 0; }
+  .section { margin-bottom: 2rem; }
+</style>
+
+<h2 class="sr-only">Website dịch vụ xe du lịch miền Nam Việt Nam</h2>
+
+<div class="hero">
+  <div class="badge">🚐 Dịch vụ xe du lịch miền Nam</div>
+  <h1>Khám phá miền Nam<br>trên những chuyến xe an toàn</h1>
+  <p>Cho thuê xe du lịch chất lượng cao, lái xe chuyên nghiệp — đồng hành cùng bạn trên mọi hành trình từ TP.HCM đến các tỉnh thành miền Nam.</p>
+  <div class="cta-group">
+    <button class="btn-primary" onclick="sendPrompt('Tôi muốn đặt xe du lịch miền Nam, tư vấn giúp tôi')">
+      <i class="ti ti-calendar" aria-hidden="true"></i> Đặt xe ngay
+    </button>
+    <button class="btn-outline" onclick="sendPrompt('Báo giá thuê xe du lịch miền Nam')">
+      <i class="ti ti-phone" aria-hidden="true"></i> Nhận báo giá
+    </button>
+  </div>
+</div>
+
+<div class="stats-row" style="margin-top: 1.5rem;">
+  <div class="stat-card">
+    <div class="stat-num">500+</div>
+    <div class="stat-label">Chuyến xe mỗi tháng</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num">8 năm</div>
+    <div class="stat-label">Kinh nghiệm hoạt động</div>
+  </div>
+  <div class="stat-card">
+    <div class="stat-num">98%</div>
+    <div class="stat-label">Khách hàng hài lòng</div>
+  </div>
+</div>
+
+<div class="divider"></div>
+
+<div class="section">
+  <p class="section-title">Dịch vụ của chúng tôi</p>
+  <p class="section-sub">Đa dạng loại xe phù hợp mọi nhu cầu — từ đi chơi nhóm bạn, team building, đến đón tiếp đối tác doanh nghiệp.</p>
+  <div class="services-grid">
+    <div class="service-card">
+      <div class="service-icon"><i class="ti ti-car" aria-hidden="true"></i></div>
+      <div class="service-name">Xe 4–7 chỗ</div>
+      <div class="service-desc">Phù hợp gia đình nhỏ, đi công tác, đón sân bay</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="ti ti-bus" aria-hidden="true"></i></div>
+      <div class="service-name">Xe 16–29 chỗ</div>
+      <div class="service-desc">Lý tưởng cho nhóm du lịch, team building</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="ti ti-building" aria-hidden="true"></i></div>
+      <div class="service-name">Xe 35–45 chỗ</div>
+      <div class="service-desc">Cho đoàn lớn, hội thảo, sự kiện doanh nghiệp</div>
+    </div>
+    <div class="service-card">
+      <div class="service-icon"><i class="ti ti-star" aria-hidden="true"></i></div>
+      <div class="service-name">Xe VIP</div>
+      <div class="service-desc">Limousine, xe hạng sang, đón đối tác cao cấp</div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-title">Điểm đến phổ biến</p>
+  <p class="section-sub">Xuất phát từ TP.HCM đến khắp các tỉnh thành miền Nam.</p>
+  <div class="destinations">
+    <div class="dest-card">
+      <div class="dest-img" style="background: #E1F5EE;">🏖️</div>
+      <div class="dest-info">
+        <div class="dest-name">Vũng Tàu</div>
+        <div class="dest-detail">~2 giờ từ TP.HCM</div>
+        <div class="dest-price">Từ 1.200.000đ</div>
+      </div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-img" style="background: #FAEEDA;">🌊</div>
+      <div class="dest-info">
+        <div class="dest-name">Mũi Né – Phan Thiết</div>
+        <div class="dest-detail">~4 giờ từ TP.HCM</div>
+        <div class="dest-price">Từ 2.200.000đ</div>
+      </div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-img" style="background: #E1F5EE;">🌿</div>
+      <div class="dest-info">
+        <div class="dest-name">Mỹ Tho – Bến Tre</div>
+        <div class="dest-detail">~1.5 giờ từ TP.HCM</div>
+        <div class="dest-price">Từ 900.000đ</div>
+      </div>
+    </div>
+    <div class="dest-card">
+      <div class="dest-img" style="background: #FAECE7;">🏞️</div>
+      <div class="dest-info">
+        <div class="dest-name">Cần Thơ</div>
+        <div class="dest-detail">~3 giờ từ TP.HCM</div>
+        <div class="dest-price">Từ 1.800.000đ</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <p class="section-title">Tại sao chọn chúng tôi?</p>
+  <div class="why-grid">
+    <div class="why-item">
+      <i class="ti ti-shield-check why-icon" aria-hidden="true"></i>
+      <div class="why-text">
+        <h4>An toàn, bảo hiểm đầy đủ</h4>
+        <p>Xe bảo dưỡng định kỳ, lái xe có kinh nghiệm, bảo hiểm hành khách toàn diện</p>
+      </div>
+    </div>
+    <div class="why-item">
+      <i class="ti ti-clock why-icon" aria-hidden="true"></i>
+      <div class="why-text">
+        <h4>Đúng giờ, linh hoạt lịch</h4>
+        <p>Hỗ trợ đặt xe 24/7, điều chỉnh lịch trình linh hoạt theo yêu cầu</p>
+      </div>
+    </div>
+    <div class="why-item">
+      <i class="ti ti-coin why-icon" aria-hidden="true"></i>
+      <div class="why-text">
+        <h4>Giá minh bạch, không phát sinh</h4>
+        <p>Báo giá trọn gói, không thu thêm phí ẩn sau chuyến đi</p>
+      </div>
+    </div>
+    <div class="why-item">
+      <i class="ti ti-headset why-icon" aria-hidden="true"></i>
+      <div class="why-text">
+        <h4>Hỗ trợ tận tình</h4>
+        <p>Đội ngũ tư vấn nhiệt tình, hỗ trợ trong suốt hành trình</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="contact-box">
+  <h3>Sẵn sàng lên đường?</h3>
+  <p>Liên hệ ngay để nhận báo giá tốt nhất và tư vấn lịch trình miễn phí</p>
+  <div class="contact-methods">
+    <div class="contact-item"><i class="ti ti-phone" aria-hidden="true"></i> 0901 234 567</div>
+    <div class="contact-item"><i class="ti ti-brand-whatsapp" aria-hidden="true"></i> Zalo: 0901 234 567</div>
+    <div class="contact-item"><i class="ti ti-mail" aria-hidden="true"></i> info@xedulichmiennam.vn</div>
+  </div>
+  <button class="btn-primary" style="margin: 0 auto;" onclick="sendPrompt('Tôi muốn đặt xe du lịch, liên hệ ngay')">
+    <i class="ti ti-send" aria-hidden="true"></i> Liên hệ đặt xe
+  </button>
+</div>
